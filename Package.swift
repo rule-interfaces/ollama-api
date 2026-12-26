@@ -60,22 +60,15 @@ let package = Package(
         .target(
             name: "Ollama Types",
             dependencies: [
-                .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
-                .product(name: "HTTP", package: "http"),
-                .product(name: "HTTP Router", package: "http-router"),
-                .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON IETF RFC 3339", package: "json"),
                 .product(name: "JSON IETF RFC 3986", package: "json"),
                 .product(name: "JSON IETF RFC 4648", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
-                .product(name: "HTTP Router Reply", package: "http-router"),
-                .product(name: "HTTP Router Stream", package: "http-router"),
             ]
         ),
         .target(

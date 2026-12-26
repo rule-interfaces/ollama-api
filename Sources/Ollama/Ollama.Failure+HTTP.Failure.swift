@@ -5,6 +5,7 @@ import HTTP_Router_Reply
 import HTTP_Router_Stream
 public import IETF_RFC_9110
 import JSON
+public import Ollama_Types
 
 extension Ollama.Failure: HTTP.Failure {
     public static var refusal: Refusal { Refusal() }

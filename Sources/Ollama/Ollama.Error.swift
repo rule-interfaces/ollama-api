@@ -1,3 +1,5 @@
+public import Ollama_Types
+
 extension Ollama {
     public struct Error: Swift.Error, Sendable, Hashable {
         public var message: String

@@ -4,6 +4,7 @@ public import HTTP
 public import HTTP_Router
 public import IETF_RFC_9110
 import JSON
+public import Ollama_Types
 
 extension Ollama.Failure {
     @frozen public struct Refusal: Sendable {

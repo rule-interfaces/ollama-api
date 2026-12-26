@@ -1,4 +1,5 @@
 import JSON
+import Ollama_Types
 
 extension Ollama.Error {
     package static func reading(_ json: JSON) -> Self? {
