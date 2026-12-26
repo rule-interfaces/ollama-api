@@ -1,7 +1,6 @@
 public import Ollama
 
 extension Ollama.API {
-    @frozen
     public enum Laws {}
 }
 

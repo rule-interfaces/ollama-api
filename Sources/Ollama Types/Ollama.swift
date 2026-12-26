@@ -1,1 +1,1 @@
-@frozen public enum Ollama {}
+public enum Ollama {}

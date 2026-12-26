@@ -47,7 +47,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["IETF_RFC_4648", "Macros", "IETF_RFC_3339", "IETF_RFC_3986"]),
         .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["Macros"]),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax"]),
-        .package(url: "https://github.com/rule-codes/stream", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
@@ -96,9 +95,7 @@ let package = Package(
                 .product(name: "JSON Macros", package: "json"),
                 .product(name: "Form", package: "form"),
                 .product(name: "Form Macros", package: "form"),
-                .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
-                .product(name: "Stream", package: "stream"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
@@ -143,7 +140,22 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "Ollama Tests",
+            name: "Ollama HTTP Client Tests",
+            dependencies: [
+                .target(name: "Ollama"),
+                .target(name: "Ollama HTTP Client"),
+                .target(name: "Ollama Test Support"),
+                .product(name: "HTTP", package: "http"),
+                .product(name: "HTTP Client", package: "http-client"),
+                .product(name: "HTTP Client Interface", package: "http-client"),
+                .product(name: "HTTP Router", package: "http-router"),
+                .product(name: "HTTP Router Interface", package: "http-router"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+            ]
+        ),
+        .testTarget(
+            name: "Ollama Test Support Tests",
             dependencies: [
                 .target(name: "Ollama"),
                 .target(name: "Ollama HTTP Client"),
@@ -154,11 +166,9 @@ let package = Package(
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "HTTP Client", package: "http-client"),
                 .product(name: "HTTP Client Interface", package: "http-client"),
-                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "HTTP Router Stream", package: "http-router"),
             ]
         ),
         .testTarget(
