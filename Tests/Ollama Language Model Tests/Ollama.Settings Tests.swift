@@ -4,6 +4,7 @@
     import HTTP_Router_Stream
     import IETF_RFC_8259
     import JSON
+    import JSON_Schema
     import Language_Model
     import Language_Model_Test_Support
     import Ollama
@@ -185,6 +186,39 @@
             }
             #expect(await Language.Model.Laws.end(model, Self.turn))
             await #expect(throws: Language.Model.Error(.unreachable)) { _ = try await model(Self.turn) }
+        }
+
+        @Test
+        func `a turn with a shape asks for a reply of that shape`() throws {
+            var turn = Self.turn
+            turn.shape = try JSON_Schema(["type": "object"])
+
+            #expect(try Self.settings.request(turn).format == .object(["type": "object"]))
+            #expect(try Self.settings.request(Self.turn).format == nil)
+        }
+
+        @Test
+        func `the bound is the bytes of the request and the limit of the reply`() {
+            var longer = Self.turn
+            longer.instructions += " Again."
+
+            #expect(Self.settings.bound(Self.turn) > Self.settings.limit)
+            #expect(Self.settings.bound(longer) == Self.settings.bound(Self.turn) + 7)
+        }
+
+        @Test
+        func `a turn that is no request is bound by the limit of the reply`() {
+            var turn = Self.turn
+            turn.entries.append(.model("", uses: [.init(id: "1", name: "get_weather", arguments: "{")]))
+
+            #expect(Self.settings.bound(turn) == Self.settings.limit)
+        }
+
+        @Test
+        func `the model is available`() async {
+            var updates = Self.settings.model(over: .answering()).availabilities().makeAsyncIterator()
+
+            #expect(await updates.next() == .available)
         }
     }
 #endif

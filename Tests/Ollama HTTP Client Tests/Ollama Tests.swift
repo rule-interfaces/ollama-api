@@ -45,5 +45,13 @@
             let authorization = IETF.RFC.`9110`.Field.Name(unchecked: "Authorization")
             #expect(requests.map { $0.headers[authorization].isEmpty } == [true, true, true, false])
         }
+
+        @Test
+        func `a reply that cannot be read is an unreadable failure`() async throws {
+            let network = HTTP.Client.answered { _ in .init(status: .ok, headers: [], content: []) }
+            let api = Ollama.API(over: try Ollama.client(over: network))
+
+            await #expect(throws: Ollama.Failure.unreadable) { _ = try await api.api.tags.get() }
+        }
     }
 #endif

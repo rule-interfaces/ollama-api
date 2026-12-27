@@ -88,6 +88,7 @@ let package = Package(
                 .product(name: "JSON Macros", package: "json"),
                 .product(name: "Form", package: "form"),
                 .product(name: "Form Macros", package: "form"),
+                .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
@@ -173,10 +174,17 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
                 .product(name: "JSON", package: "json"),
+                .product(name: "JSON Schema", package: "json-schema", condition: .when(traits: ["LanguageModel"])),
                 .product(name: "Language Model", package: "language-model", condition: .when(traits: ["LanguageModel"])),
                 .product(name: "Language Model Test Support", package: "language-model", condition: .when(traits: ["LanguageModel"])),
                 .product(name: "HTTP Router Stream", package: "http-router"),
                 .product(name: "HTTP", package: "http"),
+            ]
+        ),
+        .testTarget(
+            name: "Ollama Tests",
+            dependencies: [
+                .target(name: "Ollama")
             ]
         ),
     ],
