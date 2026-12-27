@@ -3,7 +3,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "ollama",
+    name: "ollama-api",
     platforms: [
         .macOS(.v27),
         .iOS(.v27),
