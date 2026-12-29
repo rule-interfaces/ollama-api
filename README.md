@@ -1,10 +1,12 @@
 # ollama-api
 
+An unofficial interface for the Ollama API. Not affiliated with or endorsed by Ollama.
+
 Ollama's API, for language models on one's own machine, as a typed interface.
 
 Class: composition.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -23,10 +25,6 @@ Module `Either` here has the same name as the one of pointfreeco/swift-prelude; 
 `.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
 
 Module `HTTP` here has the same name as the one of Zewo/zewo, and no alias is known to build both into one app.
-
-Module `Lazy` here has the same name as the one of guillermomuntaner/Burritos; to use both, write:
-
-`.product(name: "Burritos", package: "Burritos", moduleAliases: ["Lazy": "BurritosLazy"])`
 
 Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
 
@@ -68,6 +66,14 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 ### Ollama
 
 - `Ollama.API` (typealias)
+- `Ollama.Error` (struct)
+- `Ollama.Failure` (enum)
+- `Ollama.Failure.Refusal` (struct)
+- `Ollama.Failure.Refusal.Body` (typealias)
+- `Ollama.Failure.Refusal.Buffer` (typealias)
+- `Ollama.Failure.Refusal.Failure` (typealias)
+- `Ollama.Failure.Refusal.Input` (typealias)
+- `Ollama.Failure.Refusal.Output` (typealias)
 - `Ollama.Key` (struct)
 - `Ollama.Path` (struct)
 - `Ollama.Path.Api` (struct)
@@ -314,14 +320,6 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 - `Ollama.ChatStreamEvent` (struct)
 - `Ollama.ChatStreamEvent.Message` (struct)
 - `Ollama.EmbedResponse` (struct)
-- `Ollama.Error` (struct)
-- `Ollama.Failure` (enum)
-- `Ollama.Failure.Refusal` (struct)
-- `Ollama.Failure.Refusal.Body` (typealias)
-- `Ollama.Failure.Refusal.Buffer` (typealias)
-- `Ollama.Failure.Refusal.Failure` (typealias)
-- `Ollama.Failure.Refusal.Input` (typealias)
-- `Ollama.Failure.Refusal.Output` (typealias)
 - `Ollama.GenerateResponse` (struct)
 - `Ollama.GenerateStreamEvent` (struct)
 - `Ollama.IncludedBalance` (struct)
