@@ -62,7 +62,7 @@ extension OllamaContracts.API.V1.Messages {
 }
 
 extension OllamaContracts.API.V1.Messages.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var anthropicVersion: String?
 
         public init(anthropicVersion: String? = nil) {

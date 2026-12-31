@@ -1,5 +1,5 @@
 public import HTTP
-public import HTTP_Router_Stream
+public import HTTP_Router_Interface
 public import Ollama_Types
 
 extension Ollama.Path.V1 {
@@ -23,7 +23,7 @@ extension Ollama.Path.V1.Responses {
         temperature: Double? = nil,
         topP: Double? = nil,
         reasoning: OllamaContracts.API.V1.Responses.Request.Create.Reasoning? = nil,
-        think: Bool? = nil,
+        think: OllamaContracts.API.V1.Responses.Request.Create.Think? = nil,
         text: OllamaContracts.API.V1.Responses.Request.Create.Text? = nil
     ) async throws(Ollama.Failure) -> Ollama.OpenAIResponsesResponse {
         try await self.contract.v1.responses.create(
@@ -53,7 +53,7 @@ extension Ollama.Path.V1.Responses {
         temperature: Double? = nil,
         topP: Double? = nil,
         reasoning: OllamaContracts.API.V1.Responses.Request.Create.Reasoning? = nil,
-        think: Bool? = nil,
+        think: OllamaContracts.API.V1.Responses.Request.Create.Think? = nil,
         text: OllamaContracts.API.V1.Responses.Request.Create.Text? = nil
     ) async throws(Ollama.Failure) -> HTTP.Stream<Ollama.OpenAIResponsesStreamEvent, Ollama.Failure> {
         try await self.contract.v1.responses.createStream(

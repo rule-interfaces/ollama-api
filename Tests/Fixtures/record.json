@@ -157,6 +157,10 @@
       "OpenAIResponsesFunctionCallOutput": "openAiResponsesFunctionCallOutput",
       "OpenAIResponsesInputMessage": "openAiResponsesInputMessage"
     },
+    "Ollama.API.V1.Responses.Request.Create.Think": {
+      "boolean": "flag",
+      "string": "text"
+    },
     "Ollama.API.V1.Responses.Request.Create.Truncation": {
       "auto": "auto",
       "disabled": "disabled"
@@ -243,6 +247,10 @@
     },
     "Ollama.OpenAIResponsesResponse.Object": {
       "response": "response"
+    },
+    "Ollama.OpenAIResponsesResponse.Output.Arguments": {
+      "object": "object",
+      "string": "text"
     },
     "Ollama.OpenAITextCompletionResponse.Object": {
       "text_completion": "textCompletion"
@@ -372,6 +380,7 @@
     "Ollama.API.V1.Responses.Request.Create.Reasoning",
     "Ollama.API.V1.Responses.Request.Create.Text",
     "Ollama.API.V1.Responses.Request.Create.Text.Format",
+    "Ollama.API.V1.Responses.Request.Create.Think",
     "Ollama.API.V1.Responses.Request.Create.Tools",
     "Ollama.API.V1.Responses.Request.Create.Truncation",
     "Ollama.API.V1.Systemone.Request.Create",
@@ -424,6 +433,7 @@
     "Ollama.OpenAIResponsesResponse.IncompleteDetails",
     "Ollama.OpenAIResponsesResponse.Object",
     "Ollama.OpenAIResponsesResponse.Output",
+    "Ollama.OpenAIResponsesResponse.Output.Arguments",
     "Ollama.OpenAIResponsesResponse.Output.Content",
     "Ollama.OpenAIResponsesResponse.Output.Summary",
     "Ollama.OpenAIResponsesResponse.Usage",

@@ -61,7 +61,7 @@ extension OllamaContracts.API.V1.Responses.Request {
         public var temperature: Double?
         public var topP: Double?
         public var reasoning: OllamaContracts.API.V1.Responses.Request.Create.Reasoning?
-        public var think: Bool?
+        public var think: OllamaContracts.API.V1.Responses.Request.Create.Think?
         public var text: OllamaContracts.API.V1.Responses.Request.Create.Text?
 
         public init(
@@ -74,7 +74,7 @@ extension OllamaContracts.API.V1.Responses.Request {
             temperature: Double? = nil,
             topP: Double? = nil,
             reasoning: OllamaContracts.API.V1.Responses.Request.Create.Reasoning? = nil,
-            think: Bool? = nil,
+            think: OllamaContracts.API.V1.Responses.Request.Create.Think? = nil,
             text: OllamaContracts.API.V1.Responses.Request.Create.Text? = nil
         ) {
             self.model = model
@@ -99,7 +99,6 @@ extension OllamaContracts.API.V1.Responses.Request.Create.Input.List {
                 if json.isObject && json["type"] == .string("function_call") { return .openAiResponsesFunctionCall(try Ollama.OpenAIResponsesFunctionCall.coder.parse(json: json)) }
                 if json.isObject && json["type"] == .string("function_call_output") { return .openAiResponsesFunctionCallOutput(try Ollama.OpenAIResponsesFunctionCallOutput.coder.parse(json: json)) }
                 if json.isObject && Ollama.has(json, ["role"]) { return .openAiResponsesInputMessage(try Ollama.OpenAIResponsesInputMessage.coder.parse(json: json)) }
-                if json.isObject && Ollama.has(json, ["type"]) { return .otherInputItem(try OllamaContracts.API.V1.Responses.Request.Create.Input.List.OtherInputItem.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
@@ -107,22 +106,10 @@ extension OllamaContracts.API.V1.Responses.Request.Create.Input.List {
                 case .openAiResponsesInputMessage(let value): try Ollama.OpenAIResponsesInputMessage.coder.json(value)
                 case .openAiResponsesFunctionCall(let value): try Ollama.OpenAIResponsesFunctionCall.coder.json(value)
                 case .openAiResponsesFunctionCallOutput(let value): try Ollama.OpenAIResponsesFunctionCallOutput.coder.json(value)
-                case .otherInputItem(let value): try OllamaContracts.API.V1.Responses.Request.Create.Input.List.OtherInputItem.coder.json(value)
                 case .other(let value): value
                 }
             }
         )
-    }
-}
-
-extension OllamaContracts.API.V1.Responses.Request.Create.Input.List {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct OtherInputItem: Hashable, Sendable, JSON.Coded {
-        public var type: String
-
-        public init(type: String) {
-            self.type = type
-        }
     }
 }
 
@@ -150,7 +137,6 @@ extension OllamaContracts.API.V1.Responses.Request.Create.Input {
         indirect case openAiResponsesInputMessage(Ollama.OpenAIResponsesInputMessage)
         indirect case openAiResponsesFunctionCall(Ollama.OpenAIResponsesFunctionCall)
         indirect case openAiResponsesFunctionCallOutput(Ollama.OpenAIResponsesFunctionCallOutput)
-        indirect case otherInputItem(OllamaContracts.API.V1.Responses.Request.Create.Input.List.OtherInputItem)
         case other(JSON)
     }
 }
@@ -173,6 +159,25 @@ extension OllamaContracts.API.V1.Responses.Request.Create.Truncation {
         case .disabled: "disabled"
         case .other(let value): value
         }
+    }
+}
+
+extension OllamaContracts.API.V1.Responses.Request.Create.Think {
+    public static var coder: Ollama.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .flag(let value): try Bool.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }
 
@@ -236,6 +241,14 @@ extension OllamaContracts.API.V1.Responses.Request.Create {
             self.effort = effort
             self.summary = summary
         }
+    }
+}
+
+extension OllamaContracts.API.V1.Responses.Request.Create {
+    public enum Think: Hashable, Sendable, JSON.Coded {
+        indirect case flag(Bool)
+        indirect case text(String)
+        case other(JSON)
     }
 }
 

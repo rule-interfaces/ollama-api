@@ -68,6 +68,25 @@ extension Ollama.OpenAIResponsesResponse.Object {
     public var description: String { rawValue }
 }
 
+extension Ollama.OpenAIResponsesResponse.Output.Arguments {
+    public static var coder: Ollama.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isObject { return .object(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .object(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
 extension Ollama.OpenAIResponsesResponse.Output {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Content: Hashable, Sendable, JSON.Coded {
@@ -78,6 +97,14 @@ extension Ollama.OpenAIResponsesResponse.Output {
             self.type = type
             self.text = text
         }
+    }
+}
+
+extension Ollama.OpenAIResponsesResponse.Output {
+    public enum Arguments: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case object(JSON)
+        case other(JSON)
     }
 }
 
@@ -132,7 +159,7 @@ extension Ollama.OpenAIResponsesResponse {
         public var content: [Ollama.OpenAIResponsesResponse.Output.Content]?
         public var callId: String?
         public var name: String?
-        public var arguments: String?
+        public var arguments: Ollama.OpenAIResponsesResponse.Output.Arguments?
         public var summary: [Ollama.OpenAIResponsesResponse.Output.Summary]?
 
         public init(
@@ -143,7 +170,7 @@ extension Ollama.OpenAIResponsesResponse {
             content: [Ollama.OpenAIResponsesResponse.Output.Content]? = nil,
             callId: String? = nil,
             name: String? = nil,
-            arguments: String? = nil,
+            arguments: Ollama.OpenAIResponsesResponse.Output.Arguments? = nil,
             summary: [Ollama.OpenAIResponsesResponse.Output.Summary]? = nil
         ) {
             self.id = id

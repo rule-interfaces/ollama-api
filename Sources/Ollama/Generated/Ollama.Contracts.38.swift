@@ -1,5 +1,5 @@
 public import HTTP
-public import HTTP_Router_Stream
+public import HTTP_Router_Interface
 public import Ollama_Types
 
 extension Ollama.Path.V1 {
