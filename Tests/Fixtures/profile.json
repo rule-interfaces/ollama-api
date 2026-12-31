@@ -1,5 +1,6 @@
 {
   "namespace": "Ollama",
+  "description": "Tests/Fixtures/openapi.yaml",
   "corrections": {
     "components": {
       "schemas": {
