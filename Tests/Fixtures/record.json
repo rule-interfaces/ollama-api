@@ -155,8 +155,7 @@
     "Ollama.API.V1.Responses.Request.Create.Input.List": {
       "OpenAIResponsesFunctionCall": "openAiResponsesFunctionCall",
       "OpenAIResponsesFunctionCallOutput": "openAiResponsesFunctionCallOutput",
-      "OpenAIResponsesInputMessage": "openAiResponsesInputMessage",
-      "object": "otherInputItem"
+      "OpenAIResponsesInputMessage": "openAiResponsesInputMessage"
     },
     "Ollama.API.V1.Responses.Request.Create.Truncation": {
       "auto": "auto",
@@ -370,7 +369,6 @@
     "Ollama.API.V1.Responses.Request.Create",
     "Ollama.API.V1.Responses.Request.Create.Input",
     "Ollama.API.V1.Responses.Request.Create.Input.List",
-    "Ollama.API.V1.Responses.Request.Create.Input.List.OtherInputItem",
     "Ollama.API.V1.Responses.Request.Create.Reasoning",
     "Ollama.API.V1.Responses.Request.Create.Text",
     "Ollama.API.V1.Responses.Request.Create.Text.Format",
