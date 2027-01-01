@@ -7,7 +7,7 @@ import JSON
 public import Ollama_Types
 
 extension Ollama.Failure {
-    @frozen public struct Refusal: Sendable {
+    @frozen public struct Refusal {
         public init() {}
     }
 }
