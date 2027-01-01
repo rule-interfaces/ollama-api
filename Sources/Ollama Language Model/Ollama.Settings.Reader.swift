@@ -1,15 +1,14 @@
 #if LanguageModel
-    import HTTP
-    import HTTP_Router_Stream
+    import Async_Sequence
     import Language_Model
     import Ollama
 
     extension Ollama.Settings {
         struct Reader {
-            var events: HTTP.Stream<Ollama.ChatStreamEvent, Ollama.Failure>.Iterator
+            var events: Async.Sequence.Witness<Ollama.ChatStreamEvent, Ollama.Failure>.Iterator
             var uses = 0
 
-            init(_ events: HTTP.Stream<Ollama.ChatStreamEvent, Ollama.Failure>) {
+            init(_ events: Async.Sequence.Witness<Ollama.ChatStreamEvent, Ollama.Failure>) {
                 self.events = events.makeAsyncIterator()
             }
         }

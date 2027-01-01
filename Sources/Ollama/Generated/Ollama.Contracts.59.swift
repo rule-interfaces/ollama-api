@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import Ollama_Types
 
 extension Ollama.Path.Api {
@@ -17,7 +16,7 @@ extension Ollama.Path.Api.Push {
         try await self.contract.api.push.create(OllamaContracts.API.Api.Push.Request.Create(model: model, insecure: insecure))
     }
 
-    public func createStream(model: String, insecure: Bool? = nil) async throws(Ollama.Failure) -> HTTP.Stream<Ollama.StatusEvent, Ollama.Failure> {
+    public func createStream(model: String, insecure: Bool? = nil) async throws(Ollama.Failure) -> Async.Sequence.Witness<Ollama.StatusEvent, Ollama.Failure> {
         try await self.contract.api.push.createStream(OllamaContracts.API.Api.Push.Request.Create(model: model, insecure: insecure))
     }
 }

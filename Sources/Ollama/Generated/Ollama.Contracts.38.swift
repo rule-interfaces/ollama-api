@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import Ollama_Types
 
 extension Ollama.Path.V1 {
@@ -58,7 +57,7 @@ extension Ollama.Path.V1.Completions {
         presencePenalty: Double? = nil,
         suffix: String? = nil,
         logprobs: Int64? = nil
-    ) async throws(Ollama.Failure) -> HTTP.Stream<Ollama.OpenAITextCompletionChunk, Ollama.Failure> {
+    ) async throws(Ollama.Failure) -> Async.Sequence.Witness<Ollama.OpenAITextCompletionChunk, Ollama.Failure> {
         try await self.contract.v1.completions.createStream(
             OllamaContracts.API.V1.Completions.Request.Create(
                 model: model,

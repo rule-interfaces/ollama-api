@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import Ollama_Types
 
 extension Ollama.Path.Api {
@@ -49,7 +48,7 @@ extension Ollama.Path.Api.Chat {
         keepAlive: OllamaContracts.API.Api.Chat.Request.Create.KeepAlive? = nil,
         logprobs: Bool? = nil,
         topLogprobs: Int64? = nil
-    ) async throws(Ollama.Failure) -> HTTP.Stream<Ollama.ChatStreamEvent, Ollama.Failure> {
+    ) async throws(Ollama.Failure) -> Async.Sequence.Witness<Ollama.ChatStreamEvent, Ollama.Failure> {
         try await self.contract.api.chat.createStream(
             OllamaContracts.API.Api.Chat.Request.Create(
                 model: model,

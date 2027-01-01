@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Form
 public import Form_Macros
 public import HTTP
@@ -16,7 +17,9 @@ extension OllamaContracts.API.V1.Audio {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Transcriptions: Transcriptions.Interface, Sendable {
         public protocol Interface {
-            func createStream(_ request: OllamaContracts.API.V1.Audio.Transcriptions.Request.Create) async throws(Ollama.Failure) -> HTTP.Stream<Ollama.OpenAITranscriptionStreamEvent, Ollama.Failure>
+            func createStream(
+                _ request: OllamaContracts.API.V1.Audio.Transcriptions.Request.Create
+            ) async throws(Ollama.Failure) -> Async.Sequence.Witness<Ollama.OpenAITranscriptionStreamEvent, Ollama.Failure>
             func create(_ request: OllamaContracts.API.V1.Audio.Transcriptions.Request.Create) async throws(Ollama.Failure) -> OllamaContracts.API.V1.Audio.Transcriptions.Reply.Create
         }
     }

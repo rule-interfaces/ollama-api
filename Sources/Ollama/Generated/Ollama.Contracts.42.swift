@@ -1,6 +1,6 @@
+public import Async_Sequence
 public import HTTP
 public import HTTP_Router
-public import HTTP_Router_Interface
 public import HTTP_Router_Multipart
 public import Ollama_Types
 
@@ -35,7 +35,7 @@ extension Ollama.Path.V1.Audio.Transcriptions {
         prompt: String? = nil,
         responseFormat: OllamaContracts.API.V1.Audio.Transcriptions.Request.Create.Values.ResponseFormat? = nil,
         temperature: Double? = nil
-    ) async throws(Ollama.Failure) -> HTTP.Stream<Ollama.OpenAITranscriptionStreamEvent, Ollama.Failure> {
+    ) async throws(Ollama.Failure) -> Async.Sequence.Witness<Ollama.OpenAITranscriptionStreamEvent, Ollama.Failure> {
         try await self.contract.v1.audio.transcriptions.createStream(
             OllamaContracts.API.V1.Audio.Transcriptions.Request.Create(file: file, model: model, language: language, prompt: prompt, responseFormat: responseFormat, temperature: temperature)
         )

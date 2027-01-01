@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import JSON
 public import Ollama_Types
 
@@ -68,7 +67,7 @@ extension Ollama.Path.Api.Create {
         draftQuantize: String? = nil,
         requires: String? = nil,
         capabilities: [String]? = nil
-    ) async throws(Ollama.Failure) -> HTTP.Stream<Ollama.StatusEvent, Ollama.Failure> {
+    ) async throws(Ollama.Failure) -> Async.Sequence.Witness<Ollama.StatusEvent, Ollama.Failure> {
         try await self.contract.api.create.createStream(
             OllamaContracts.API.Api.Create.Request.Create(
                 model: model,

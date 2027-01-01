@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import HTTP
 import HTTP_Router
 public import HTTP_Router_Interface
@@ -14,7 +15,7 @@ extension OllamaContracts.API.Api {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Pull: Pull.Interface, Sendable {
         public protocol Interface {
-            func createStream(_ request: OllamaContracts.API.Api.Pull.Request.Create) async throws(Ollama.Failure) -> HTTP.Stream<Ollama.StatusEvent, Ollama.Failure>
+            func createStream(_ request: OllamaContracts.API.Api.Pull.Request.Create) async throws(Ollama.Failure) -> Async.Sequence.Witness<Ollama.StatusEvent, Ollama.Failure>
             func create(_ request: OllamaContracts.API.Api.Pull.Request.Create) async throws(Ollama.Failure) -> Ollama.StatusResponse
         }
     }

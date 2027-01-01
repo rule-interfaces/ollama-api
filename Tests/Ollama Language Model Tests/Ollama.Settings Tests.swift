@@ -1,4 +1,5 @@
 #if LanguageModel
+    import Async_Sequence
     import Byte
     import HTTP
     import HTTP_Router_Stream
@@ -59,8 +60,8 @@
         static func stream(
             _ events: [Ollama.ChatStreamEvent],
             failing failure: Ollama.Failure? = nil
-        ) -> HTTP.Stream<Ollama.ChatStreamEvent, Ollama.Failure> {
-            HTTP.Stream {
+        ) -> Async.Sequence.Witness<Ollama.ChatStreamEvent, Ollama.Failure> {
+            Async.Sequence.Witness {
                 var rest = events[...]
                 return .init { () async throws(Ollama.Failure) -> Ollama.ChatStreamEvent? in
                     if let event = rest.popFirst() { return event }
@@ -72,7 +73,7 @@
 
         static func api(
             _ create: @escaping @Sendable (Bool) throws(Ollama.Failure) -> Ollama.ChatResponse,
-            streaming events: @escaping @Sendable (Bool) throws(Ollama.Failure) -> HTTP.Stream<Ollama.ChatStreamEvent, Ollama.Failure>
+            streaming events: @escaping @Sendable (Bool) throws(Ollama.Failure) -> Async.Sequence.Witness<Ollama.ChatStreamEvent, Ollama.Failure>
         ) -> Ollama.API {
             var api = Ollama.API.answering()
             api.api.chat = Ollama.API.Api.Chat(

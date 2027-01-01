@@ -26,6 +26,7 @@ let package = Package(
         .trait(name: "Generator", description: "Ollama Generator: writes Sources/Ollama/Generated from the pinned description"),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/async-sequence", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3339", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/openapi",
@@ -74,6 +75,7 @@ let package = Package(
         .target(
             name: "Ollama",
             dependencies: [
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .target(name: "Ollama Types"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http"),
@@ -109,19 +111,19 @@ let package = Package(
         .target(
             name: "Ollama Language Model",
             dependencies: [
+                .product(name: "Async Sequence", package: "async-sequence", condition: .when(traits: ["LanguageModel"])),
                 .target(name: "Ollama"),
                 .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["LanguageModel"])),
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259", condition: .when(traits: ["LanguageModel"])),
                 .product(name: "JSON", package: "json", condition: .when(traits: ["LanguageModel"])),
                 .product(name: "Language Model", package: "language-model", condition: .when(traits: ["LanguageModel"])),
                 .product(name: "JSON Schema", package: "json-schema", condition: .when(traits: ["LanguageModel"])),
-                .product(name: "HTTP Router Stream", package: "http-router", condition: .when(traits: ["LanguageModel"])),
-                .product(name: "HTTP", package: "http", condition: .when(traits: ["LanguageModel"])),
             ]
         ),
         .target(
             name: "Ollama Test Support",
             dependencies: [
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .target(name: "Ollama"),
                 .product(name: "HTTP Router Stream", package: "http-router"),
                 .product(name: "HTTP", package: "http"),
@@ -168,6 +170,7 @@ let package = Package(
         .testTarget(
             name: "Ollama Language Model Tests",
             dependencies: [
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .target(name: "Ollama"),
                 .target(name: "Ollama Test Support"),
                 .target(name: "Ollama Language Model"),

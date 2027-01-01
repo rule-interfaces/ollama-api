@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -21,7 +22,7 @@ extension OllamaContracts.API.V1 {
             func createStream(
                 _ headers: OllamaContracts.API.V1.Messages.Request.CreateHeaders,
                 _ request: OllamaContracts.API.V1.Messages.Request.Create
-            ) async throws(Ollama.Failure) -> HTTP.Stream<Ollama.AnthropicMessagesStreamEvent, Ollama.Failure>
+            ) async throws(Ollama.Failure) -> Async.Sequence.Witness<Ollama.AnthropicMessagesStreamEvent, Ollama.Failure>
             func create(
                 _ headers: OllamaContracts.API.V1.Messages.Request.CreateHeaders,
                 _ request: OllamaContracts.API.V1.Messages.Request.Create

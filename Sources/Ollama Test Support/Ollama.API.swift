@@ -1,3 +1,4 @@
+import Async_Sequence
 import HTTP
 import HTTP_Router_Stream
 public import Ollama
@@ -66,11 +67,11 @@ extension Ollama.API {
             ),
             api: Ollama.API.Api(
                 generate: Ollama.API.Api.Generate(
-                    createStream: { _ throws(Ollama.Failure) in HTTP.Stream(generateEvents) },
+                    createStream: { _ throws(Ollama.Failure) in Async.Sequence.Witness(generateEvents) },
                     create: { _ throws(Ollama.Failure) in try given(generate) }
                 ),
                 chat: Ollama.API.Api.Chat(
-                    createStream: { _ throws(Ollama.Failure) in HTTP.Stream(chatEvents) },
+                    createStream: { _ throws(Ollama.Failure) in Async.Sequence.Witness(chatEvents) },
                     create: { _ throws(Ollama.Failure) in try given(chat) }
                 ),
                 embedValue: Ollama.API.Api.EmbedValue(
@@ -86,7 +87,7 @@ extension Ollama.API {
                     create: { _ throws(Ollama.Failure) in try given(information) }
                 ),
                 create: Ollama.API.Api.Create(
-                    createStream: { _ throws(Ollama.Failure) in HTTP.Stream(statuses) },
+                    createStream: { _ throws(Ollama.Failure) in Async.Sequence.Witness(statuses) },
                     create: { _ throws(Ollama.Failure) in try given(status) }
                 ),
                 blobs: Ollama.API.Api.Blobs(
@@ -97,11 +98,11 @@ extension Ollama.API {
                     create: { _ throws(Ollama.Failure) in try given(status) }
                 ),
                 pull: Ollama.API.Api.Pull(
-                    createStream: { _ throws(Ollama.Failure) in HTTP.Stream(statuses) },
+                    createStream: { _ throws(Ollama.Failure) in Async.Sequence.Witness(statuses) },
                     create: { _ throws(Ollama.Failure) in try given(status) }
                 ),
                 push: Ollama.API.Api.Push(
-                    createStream: { _ throws(Ollama.Failure) in HTTP.Stream(statuses) },
+                    createStream: { _ throws(Ollama.Failure) in Async.Sequence.Witness(statuses) },
                     create: { _ throws(Ollama.Failure) in try given(status) }
                 ),
                 delete: Ollama.API.Api.Delete(
