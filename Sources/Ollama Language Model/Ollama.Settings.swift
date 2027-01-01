@@ -58,14 +58,12 @@
         }
 
         public func bound(_ turn: Language.Model.Turn) -> Language.Model.Tokens {
-            var bytes: [UInt8] = []
             do {
-                try Ollama.API.Api.Chat.Request.Create.coder.serialize(try request(turn), into: &bytes)
+                let text = try Ollama.API.Api.Chat.Request.Create.coder.serialize(try request(turn))
+                return Language.Model.Tokens(Cardinal(UInt(text.count))) + limit
             } catch {
-                bytes = []
+                return limit
             }
-            let size = bytes.count
-            return Language.Model.Tokens(Cardinal(UInt(size))) + limit
         }
 
         static func value(_ arguments: String) throws(Language.Model.Error) -> JSON {
@@ -139,7 +137,7 @@
                     .init(
                         id: call.id ?? "ollama_\(uses + offset)",
                         name: call.function?.name ?? "",
-                        arguments: String(decoding: IETF.RFC.`8259`.Encode.encode(arguments), as: UTF8.self)
+                        arguments: JSON(arguments).serialize()
                     )
                 )
             }

@@ -99,8 +99,7 @@
         }
 
         static func line(_ response: Ollama.ChatResponse) throws -> String {
-            var bytes: [UInt8] = []
-            try Ollama.ChatResponse.coder.serialize(response, into: &bytes)
+            let bytes: [Byte] = try Ollama.ChatResponse.coder.serialize(response)
             return String(decoding: bytes, as: UTF8.self)
         }
 

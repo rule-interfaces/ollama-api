@@ -41,7 +41,7 @@ extension `Ollama.API Tests` {
         var object = try #require(try value(json).object).map { (key: $0.key, value: $0.value) }
         object.removeAll { $0.key == "stream" }
         object.append((key: "stream", value: .init(booleanLiteral: stream)))
-        return String(decoding: IETF.RFC.`8259`.Encode.encode(.object(.init(object))), as: UTF8.self)
+        return JSON(.object(.init(object))).serialize()
     }
 
     static func back<Document: JSON.Coded & Equatable>(_: Document.Type, _ text: String) throws {

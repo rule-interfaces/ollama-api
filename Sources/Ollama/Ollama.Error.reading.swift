@@ -1,3 +1,4 @@
+import Byte
 import JSON
 import Ollama_Types
 
@@ -16,11 +17,9 @@ extension Ollama.Error {
         }
     }
 
-    var written: [UInt8] {
+    var written: [Byte] {
         get throws(JSON.Error) {
-            var bytes: [UInt8] = []
-            try JSON.coder.serialize(JSON(["error": .string(message)]), into: &bytes)
-            return bytes
+            try JSON.coder.serialize(JSON(["error": .string(message)]))
         }
     }
 }

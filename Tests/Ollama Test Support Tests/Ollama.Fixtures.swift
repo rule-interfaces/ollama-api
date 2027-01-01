@@ -33,8 +33,7 @@ func decode<Document: JSON.Coded>(_ text: String) throws -> Document {
 }
 
 func encoded<Document: JSON.Coded>(_ document: Document) throws -> String {
-    var bytes: [UInt8] = []
-    try Document.coder.serialize(document, into: &bytes)
+    let bytes: [Byte] = try Document.coder.serialize(document)
     return String(decoding: bytes, as: UTF8.self)
 }
 

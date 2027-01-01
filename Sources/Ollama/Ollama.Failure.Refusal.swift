@@ -45,7 +45,7 @@ extension Ollama.Failure.Refusal: Coding {
         }
         buffer.headers.append(HTTP.Field(name: .contentType, value: .init(unchecked: "application/json")))
         do throws(JSON.Error) {
-            buffer.content = try error.written.map(Byte.init(bitPattern:))
+            buffer.content = try error.written
         } catch {
             throw .unprintable
         }
