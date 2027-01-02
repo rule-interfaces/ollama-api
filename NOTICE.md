@@ -1,0 +1,1 @@
+`Tests/Fixtures/openapi.yaml` is Ollama's description and keeps its own licence, MIT (`Tests/Fixtures/LICENSE-MIT`, with `Tests/Fixtures/NOTICE.md`). The generated sources are written from it, with the corrections in `Tests/Fixtures/profile.json`; the part types of the `/v1` streams are stated there from Ollama's source. Our AGPL and commercial licence cover only what we add.
