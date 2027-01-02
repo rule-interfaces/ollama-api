@@ -38,7 +38,7 @@ func encoded<Document: JSON.Coded>(_ document: Document) throws -> String {
 }
 
 func content(_ request: HTTP.Router.Request) -> String {
-    String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+    String(decoding: request.content ?? [], as: UTF8.self)
 }
 
 func body(_ lines: [String]) -> [Byte] {
